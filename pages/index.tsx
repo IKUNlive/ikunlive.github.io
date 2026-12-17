@@ -1,21 +1,16 @@
-import { posts, type Post } from '../lib/posts'
+import Entries from '../components/Entries'
+import { entries, type Entry } from '../lib/posts'
 
 export function getStaticProps() {
-  return { props: { entries: posts().map(({html, ...meta}) => meta) } }
+  const all = entries()
+  return { props: { entries: all.slice(0,12), more: all.length > 12 } }
 }
 
-export default function Home({entries}: {entries: Omit<Post,'html'>[]}) {
+export default function Home({entries,more}: {entries:Entry[],more:boolean}) {
   return <>
-    <section>
-      <small>JAY / FIELD NOTES</small>
-      <h1>工程筆記</h1>
-      <p>我是 Jay，這裡記錄我對人工智慧、程式設計與機器人的探索。</p>
-    </section>
-    <div className="label">全部文章 <span>{String(entries.length).padStart(2,'0')}</span></div>
-    {entries.map(p => <a className="row" key={p.slug} href={'/posts/'+p.slug+'/'}>
-      <time dateTime={p.date}>{p.date.replaceAll('-', '.')}</time>
-      <div><h2>{p.title}</h2><p>{p.summary}</p></div>
-      <span>{p.topic}</span>
-    </a>)}
+    <p className="intro">关于技术、思想与探索的个人记录。</p>
+    <h1 className="list-title">文章</h1>
+    <Entries entries={entries}/>
+    {more && <a className="back" href="/archive/">查看全部文章 →</a>}
   </>
 }

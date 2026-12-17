@@ -20,7 +20,12 @@ jobs:
           node-version: 22
       - run: |
           if test -f package-lock.json; then npm ci; else npm install; fi
-      - run: npm run build
+      - name: Check draft exclusion during production build
+        run: |
+          test ! -e content/ci-draft-probe.md
+          printf '%s\n' '---' 'draft: true' '---' 'CI draft probe' > content/ci-draft-probe.md
+          npm run build
+          python -c "import xml.etree.ElementTree as ET; ET.parse('out/rss.xml'); ET.parse('out/sitemap.xml')"
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out

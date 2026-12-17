@@ -1,3 +1,8 @@
+import Head from 'next/head'
+
 export default function Missing() {
-  return <article><small>404</small><h1>找不到這一頁</h1><a className="back" href="/">← 回到首頁</a></article>
+  return <article>
+    <Head><title>页面未找到 · Jay</title><meta name="robots" content="noindex"/></Head>
+    <h1>找不到这一页</h1><a href="/">← 返回首页</a>
+  </article>
 }

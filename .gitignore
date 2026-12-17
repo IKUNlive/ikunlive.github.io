@@ -6,3 +6,7 @@ out/
 next-env.d.ts
 drafts/
 .DS_Store
+
+public/rss.xml
+public/sitemap.xml
+public/robots.txt

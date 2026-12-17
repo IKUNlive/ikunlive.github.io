@@ -1,33 +1,45 @@
 # Jay 的个人博客
 
-Next.js、TypeScript、原生 CSS，静态导出到 GitHub Pages。线上阅读无需 JavaScript。
-首页显示最近 12 篇，归档按年份列出全部文章。文章链接保持 /posts/文件名/。
+[首页](https://ikunlive.github.io/) · [文章归档](https://ikunlive.github.io/archive/) · [关于我](https://ikunlive.github.io/about/) · [RSS 订阅](https://ikunlive.github.io/rss.xml)
 
-## 写文章
+我在这里记录人工智能、软件开发和机器人实验中的问题与思考。写下这些笔记，方便日后回头看，也让遇到相同问题的人有个起点。
 
-在 content/ 下创建 my-first-post.md。文件名使用小写英文、数字和连字符，发布后保持不变。
+## 从这里读起
+
+[从预测语言到预测世界](https://ikunlive.github.io/posts/from-language-to-world-models/)
+
+预测下一个词，和预测机械臂碰到水杯后会发生什么，有多大区别？这篇文章从黑白棋讲起，讨论语言模型、JEPA 与世界模型如何帮助机器理解环境、规划行动。
+
+## 发布文章
+
+1. 在 [content](./content/) 目录选择 **Add file → Create new file**，或直接打开已有文章进行编辑。
+2. 新文章使用小写英文、数字和连字符命名，例如 `robot-notes.md`。复制下方模板，修改日期并写入正文。
+3. 选择 **Commit changes**，提交到 `main`。[GitHub Actions](https://github.com/IKUNlive/ikunlive.github.io/actions) 会自动构建和发布。部署成功后，在[归档](https://ikunlive.github.io/archive/)查看文章。
 
 ```markdown
 ---
-title: "第一篇笔记"
-description: "用一段话概括这篇文章。"
+title: "机械臂抓取实验笔记"
+description: "记录一次抓取失败的原因和调整过程。"
 pubDate: 2026-12-17
-tags: ["技术", "学习"]
+tags: ["机器人", "实验笔记"]
 draft: false
 ---
 
-## 起点
+## 实验目标
 
-正文使用标准 Markdown，代码块标明语言即可高亮。
+在这里写正文。
 ```
 
-旧格式 date、summary、topic 仍然可用。繁体文章可加 lang: zh-Hant。
-图片保存到 public/images/，写作 `![图片说明](/images/example.webp)`。
-只提交可信内容，Markdown 支持原始 HTML。draft: true 会排除网页和订阅输出，但公开仓库仍能看到文件。私人草稿放在 drafts/ 并另外备份。日期不用于定时发布。
+- **网址**由文件名决定。例如 `robot-notes.md` 对应 `/posts/robot-notes/`。改标题时保留文件名，旧链接就能继续使用。
+- **图片**放在 `public/images/`，正文用 `![机械臂抓取位置](/images/grasp.webp)` 引用。
+- **草稿**设置 `draft: true` 后不会出现在网站和 RSS 中。仓库公开，私人草稿请放在本地已被 Git 忽略的 `drafts/`，并另外备份。
+- **日期**用于排序。填写未来日期不会延迟发布。
 
-## 预览与发布
+## 本地开发
 
-使用 Node.js 22.18 或更新的 LTS 版本。首次从 GitHub 克隆项目并安装依赖。
+本站使用 Next.js、TypeScript 和原生 CSS。Markdown 和代码高亮在构建时处理，阅读正文无需 JavaScript、数据库或独立后端。
+
+使用 Node.js 22.18 或更新的 LTS 版本。首次运行以下命令，随后打开 [localhost:3000](http://localhost:3000/)。
 
 ```sh
 git clone https://github.com/IKUNlive/ikunlive.github.io.git
@@ -36,22 +48,25 @@ npm install
 npm run dev
 ```
 
-打开 http://localhost:3000/ 。开发期间修改内容后可用 npm run feeds 刷新订阅。
-停止开发服务器，再运行以下命令。替换成实际文件名。
+本地写作前先用 `git pull --ff-only` 同步网页端的修改。预览完成后停止开发服务器，按实际文件名提交文章和配图。
 
 ```sh
 npm run build
-git add content/my-first-post.md
-git commit -m "Publish note"
+git add content/robot-notes.md
+git commit -m "发布机械臂抓取实验笔记"
 git push
 ```
 
-有图片时一并提交。main 更新后由 GitHub Actions 自动构建并发布。也可直接在 GitHub 编辑 content/ 中的文件。
-构建时自动生成 RSS、sitemap 和 robots.txt，检查站内链接、规范网址和脚本。可运行
-`python -m http.server 8080 --bind 127.0.0.1 --directory out` 检查静态成品。
+## 维护与备份
 
-## 迁移与备份
+| 任务 | 位置或命令 |
+| --- | --- |
+| 修改页面与排版 | [pages](./pages/) · [styles/site.css](./styles/site.css) |
+| 检查文章解析规则 | [lib/posts.ts](./lib/posts.ts) |
+| 更新 RSS、站点地图和 robots.txt | `npm run feeds`，正式构建时自动执行 |
+| 修改域名 | [lib/site.ts](./lib/site.ts) |
+| 查看部署流程 | [pages.yml](./.github/workflows/pages.yml) |
 
-修改域名时同步更新 lib/site.ts，静态主机根目录使用 out/ 的内容。
-执行 `git bundle create ../jay-blog.bundle --all` 备份已提交历史，另存到其他设备。
-恢复使用 `git clone jay-blog.bundle restored-blog`。
+`npm run build` 会检查站内链接和订阅内容，并将静态网站输出到 `out/`。迁移时，把该目录的内容放到新主机的网站根目录。
+
+在仓库中运行 `git bundle create ../jay-blog.bundle --all` 可备份已提交的 Git 历史。将备份另存到其他设备，恢复时运行 `git clone jay-blog.bundle restored-blog`。

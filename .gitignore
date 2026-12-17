@@ -10,3 +10,7 @@ drafts/
 public/rss.xml
 public/sitemap.xml
 public/robots.txt
+
+# 维护资料仅保存在本地，请勿上传
+博客维护资料/
+博客维护资料.zip
